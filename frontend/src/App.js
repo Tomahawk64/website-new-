@@ -8,7 +8,6 @@ import Services from "@/pages/Services";
 import ServiceDetail from "@/pages/ServiceDetail";
 import Leadership from "@/pages/Leadership";
 import Testimonials from "@/pages/Testimonials";
-import CaseStudies from "@/pages/CaseStudies";
 import Careers from "@/pages/Careers";
 import Blog from "@/pages/Blog";
 import BlogPost from "@/pages/BlogPost";
@@ -25,7 +24,6 @@ export default function App() {
           <Route path="/services/:serviceId" element={<ServiceDetail />} />
           <Route path="/leadership" element={<Leadership />} />
           <Route path="/testimonials" element={<Testimonials />} />
-          <Route path="/case-studies" element={<CaseStudies />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/insights" element={<Blog />} />
           <Route path="/insights/:slug" element={<BlogPost />} />

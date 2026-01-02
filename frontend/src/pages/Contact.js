@@ -169,13 +169,13 @@ export default function Contact() {
               </div>
               <div className="mt-4 text-white/70">
                 <div>
-                  <span className="text-white/60">Email:</span> {info?.contact?.email || "sales@reddingtonglobal.com"}
+                  <span className="text-white/60">Sales Email:</span> {info?.contact?.sales_email || info?.contact?.email || "sales@reddingtonglobal.com"}
                 </div>
                 <div className="mt-2">
-                  <span className="text-white/60">India:</span> {info?.contact?.phone_india || "+91 9818224495"}
+                  <span className="text-white/60">Career Email:</span> {info?.contact?.careers_email || "careers@reddingtonglobal.com"}
                 </div>
                 <div className="mt-2">
-                  <span className="text-white/60">USA:</span> {info?.contact?.phone_usa || "+1 9545563969"}
+                  <span className="text-white/60">Phone:</span> {info?.contact?.phone_india || "+91 9818224495"}
                 </div>
               </div>
             </Card>

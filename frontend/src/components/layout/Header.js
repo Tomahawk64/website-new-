@@ -10,7 +10,6 @@ const navItems = [
   { to: "/services", label: { en: "Services", hi: "सेवाएं" } },
   { to: "/leadership", label: { en: "Leadership", hi: "टीम" } },
   { to: "/testimonials", label: { en: "Testimonials", hi: "प्रशंसापत्र" } },
-  { to: "/case-studies", label: { en: "Case Studies", hi: "केस स्टडी" } },
   { to: "/insights", label: { en: "Insights", hi: "इनसाइट्स" } },
   { to: "/careers", label: { en: "Careers", hi: "करियर" } },
   { to: "/contact", label: { en: "Contact", hi: "संपर्क" } },
@@ -30,12 +29,14 @@ export default function Header() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 border-b border-white/5",
-        scrolled ? "bg-[#0A1930]/70 backdrop-blur-xl" : "bg-transparent"
+        "sticky top-0 z-50 transition-all duration-300",
+        scrolled
+          ? "bg-[#0A1930]/75 backdrop-blur-xl border-b border-white/10 shadow-[0_10px_30px_rgba(0,0,0,.25)]"
+          : "bg-transparent border-b border-transparent"
       )}
     >
       <div className="px-6 md:px-12 lg:px-24">
-        <div className="h-16 flex items-center justify-between gap-6">
+        <div className="relative h-16 flex items-center justify-between gap-6">
           <Link to="/" className="flex items-center gap-3" aria-label="Go to home">
             <div className="h-9 w-9 rounded-sm bg-[#D4AF37] text-[#0A1930] flex items-center justify-center font-bold">
               R

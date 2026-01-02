@@ -686,31 +686,26 @@ async def get_testimonials():
     testimonials = [
         {
             "id": "1",
-            "name": "Vikram Singh",
-            "company": "TechCorp India",
-            "position": "CHRO",
-            "content": "Reddington transformed our hiring process. We reduced time-to-hire by 40% while improving quality of candidates.",
-            "content_hi": "रेडिंगटन ने हमारी भर्ती प्रक्रिया को बदल दिया। उम्मीदवारों की गुणवत्ता में सुधार करते हुए हमने हायर-टू-टाइम को 40% कम कर दिया।",
+            "name": "Chiranjib Chatterjee",
+            "company": "FINQY",
+            "position": "Chief Business Officer",
+            "content": "Hi Reddington team,\nMy colleagues Shankar and Bharat echo my thoughts that the team was sincere, eager to learn, and energetic!\nWe found your leadership team to be capable, mature, and thoughtful.\n\nI would also like to commend the team for their honest feedback about the product. It helped us as principals to better understand the ground realities to achieve better results.",
+            "content_hi": "Hi Reddington team,\nमेरे सहयोगी शंकर और भारत मेरी बातों से सहमत हैं कि टीम ईमानदार, सीखने के लिए उत्सुक और ऊर्जावान थी।\nहमने आपकी लीडरशिप टीम को सक्षम, परिपक्व और विचारशील पाया।\n\nमैं प्रोडक्ट के बारे में ईमानदार फीडबैक के लिए भी टीम की सराहना करता हूँ। इससे हमें बेहतर परिणाम पाने के लिए ज़मीनी हकीकत समझने में मदद मिली।",
             "rating": 5
+            ,
+            "image": "/static/testimonials/chiranjib.png"
         },
         {
             "id": "2",
-            "name": "Amanda Chen",
-            "company": "Global Retail Inc",
-            "position": "COO",
-            "content": "Their retail solutions helped us optimize operations across 200+ stores. Exceptional ROI.",
-            "content_hi": "उनके खुदरा समाधानों ने 200+ स्टोरों में संचालन को अनुकूलित करने में मदद की। असाधारण आरओआई।",
+            "name": "Parveen Kumar Chamoli",
+            "company": "Beetel Teletech Ltd.",
+            "position": "Project & Delivery",
+            "content": "Congratulations on reaching a successful one-year milestone!\nIt has been a pleasure working alongside the Reddington team. Your consistent professionalism and willingness to innovate have truly set you apart.\n\nWishing you continued growth, impactful achievements, and many more years of success.",
+            "content_hi": "एक सफल एक-वर्षीय माइलस्टोन पूरा करने पर बधाई!\nरेडिंगटन टीम के साथ काम करना खुशी की बात रही। आपकी निरंतर प्रोफेशनलिज़्म और इनोवेशन की इच्छा वाकई आपको अलग बनाती है।\n\nआपके निरंतर विकास, प्रभावशाली उपलब्धियों और आने वाले वर्षों की सफलता के लिए शुभकामनाएँ।",
             "rating": 5
+            ,
+            "image": "/static/testimonials/parveen.png"
         },
-        {
-            "id": "3",
-            "name": "Michael Roberts",
-            "company": "FinServ Corp",
-            "position": "CEO",
-            "content": "The business transformation project exceeded all expectations. Truly world-class consulting.",
-            "content_hi": "व्यापार परिवर्तन परियोजना ने सभी उम्मीदों को पार कर लिया। वास्तव में विश्व स्तरीय परामर्श।",
-            "rating": 5
-        }
     ]
     return testimonials
 

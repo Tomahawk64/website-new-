@@ -8,8 +8,7 @@ import Badge from "@/components/ui/badge";
 import { api } from "@/lib/api";
 import { useLanguage } from "@/context/LanguageContext";
 
-const HERO_BG =
-  "https://images.pexels.com/photos/4957793/pexels-photo-4957793.jpeg";
+import heroBg from "@/bgimage.png";
 
 export default function Home() {
   const { language } = useLanguage();
@@ -36,48 +35,131 @@ export default function Home() {
 
   return (
     <div>
-      <section
-        className="relative overflow-hidden"
-        style={{
-          backgroundImage: `linear-gradient(rgba(2,6,23,.75),rgba(2,6,23,.85)), url(${HERO_BG})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
-        <Container className="py-24 md:py-32">
+      <section className="relative overflow-hidden">
+        {/* Background image layer (with brightness boost) */}
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `url(${heroBg})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            filter: "brightness(1.18) contrast(1.05)",
+            transform: "scale(1.02)",
+          }}
+          aria-hidden="true"
+        />
+        {/* Overlay for readability (lighter than before) */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(rgba(2,6,23,.42), rgba(2,6,23,.72))",
+          }}
+          aria-hidden="true"
+        />
+
+        <Container className="pt-24 md:pt-32 pb-16 md:pb-24">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="max-w-3xl"
+            transition={{ duration: 0.55, ease: "easeOut" }}
+            className="relative z-10 max-w-4xl"
           >
             <Badge className="border-[#D4AF37]/30 bg-[#0A1930]/50 text-[#E2E8F0]">
-              {language === "en" ? "Enterprise Consulting" : "एंटरप्राइज कंसल्टिंग"}
+              {language === "en" ? "Reddington Global Consultancy" : "रेडिंगटन ग्लोबल कंसल्टेंसी"}
             </Badge>
-            <h1 className="mt-6 font-heading tracking-tight text-4xl md:text-6xl leading-[1.05]">
-              {language === "en"
-                ? "Transforming businesses. Empowering growth."
-                : "व्यवसायों का परिवर्तन। विकास का सशक्तिकरण।"}
+
+            <h1 className="mt-6 font-heading tracking-tight text-5xl md:text-7xl leading-[1.02]">
+              {language === "en" ? "Global Consultancy" : "ग्लोबल कंसल्टेंसी"}
+              <br />
+              <span className="text-white/95">
+                {language === "en" ? "Excellence" : "उत्कृष्टता"}
+              </span>
             </h1>
-            <p className="mt-6 text-lg text-white/80 max-w-2xl">
+
+            <p className="mt-6 text-lg md:text-xl text-white/80 max-w-3xl">
               {language === "en"
-                ? "Premium consulting across recruitment, management, retail solutions, virtual contact centers, and business transformation — built for outcomes." 
-                : "भर्ती, प्रबंधन, रिटेल समाधान, वर्चुअल कॉन्टैक्ट सेंटर और बिजनेस ट्रांसफॉर्मेशन में प्रीमियम परामर्श — परिणाम केंद्रित।"}
+                ? "Empowering Enterprises with Tailored Solutions for Recruitment, Management, Retail, and Contact Centers"
+                : "भर्ती, प्रबंधन, रिटेल और कॉन्टैक्ट सेंटर के लिए कस्टमाइज़्ड समाधानों के साथ उद्यमों को सशक्त बनाना"}
             </p>
+
             <div className="mt-10 flex flex-wrap gap-3">
-              <Button asChild data-testid="home-primary-cta">
-                <Link to="/contact">{language === "en" ? "Request a consultation" : "कंसल्टेशन रिक्वेस्ट"}</Link>
+              <Button asChild variant="secondary" data-testid="home-primary-cta">
+                <Link to="/contact">{language === "en" ? "Get Started" : "शुरू करें"}</Link>
               </Button>
-              <Button asChild variant="secondary" data-testid="home-secondary-cta">
-                <Link to="/services">{language === "en" ? "Explore services" : "सेवाएं देखें"}</Link>
+              <Button asChild variant="ghost" data-testid="home-secondary-cta" className="border border-white/15 bg-black/10 hover:bg-white/5">
+                <Link to="/services">{language === "en" ? "Explore" : "देखें"}</Link>
               </Button>
             </div>
           </motion.div>
+
+          <div className="relative z-10 mt-16 md:mt-20">
+            <div className="text-center">
+              <h2 className="font-heading text-3xl md:text-4xl tracking-tight">
+                {language === "en" ? "Our Expertise" : "हमारी विशेषज्ञता"}
+              </h2>
+              <p className="mt-2 text-white/70">
+                {language === "en"
+                  ? "Driving Business Success Across Industries"
+                  : "विभिन्न उद्योगों में बिजनेस सफलता"}
+              </p>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[
+                {
+                  title: language === "en" ? "Recruitment Solutions" : "भर्ती समाधान",
+                  bullets:
+                    language === "en"
+                      ? ["Executive Search", "Bulk Hiring", "RPO Services", "Talent Analytics"]
+                      : ["एक्जीक्यूटिव सर्च", "बल्क हायरिंग", "RPO सेवाएं", "टैलेंट एनालिटिक्स"],
+                },
+                {
+                  title: language === "en" ? "Management Consultancy" : "मैनेजमेंट कंसल्टेंसी",
+                  bullets:
+                    language === "en"
+                      ? ["Strategy Development", "Operational Excellence", "Change Management", "Performance Optimization"]
+                      : ["रणनीति विकास", "ऑपरेशनल एक्सीलेंस", "चेंज मैनेजमेंट", "परफॉर्मेंस ऑप्टिमाइज़ेशन"],
+                },
+                {
+                  title: language === "en" ? "Retail Requirement Solutions" : "रिटेल समाधान",
+                  bullets:
+                    language === "en"
+                      ? ["Inventory Management", "Supply Chain", "Store Operations", "Customer Experience"]
+                      : ["इन्वेंटरी मैनेजमेंट", "सप्लाई चेन", "स्टोर ऑपरेशंस", "कस्टमर एक्सपीरियंस"],
+                },
+                {
+                  title: language === "en" ? "Virtual Contact Center" : "वर्चुअल कॉन्टैक्ट सेंटर",
+                  bullets:
+                    language === "en"
+                      ? ["24/7 Support", "Multi-channel", "Quality Assurance", "Analytics"]
+                      : ["24/7 सपोर्ट", "मल्टी-चैनल", "क्वालिटी एश्योरेंस", "एनालिटिक्स"],
+                },
+              ].map((card) => (
+                <Card key={card.title} className="p-6 bg-black/35 border border-white/10 backdrop-blur-md">
+                  <div className="font-heading text-lg tracking-tight">{card.title}</div>
+                  <ul className="mt-4 space-y-2 text-sm text-white/75">
+                    {card.bullets.map((b) => (
+                      <li key={b} className="flex items-start gap-2">
+                        <span className="mt-[3px] h-2 w-2 rounded-full bg-[#D4AF37]" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-6">
+                    <Button asChild variant="ghost" className="border border-[#D4AF37]/30 bg-[#0A1930]/20 hover:bg-[#0A1930]/35">
+                      <Link to="/services">{language === "en" ? "Learn More" : "और जानें"}</Link>
+                    </Button>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          </div>
         </Container>
       </section>
 
       <section className="bg-[#020617]">
-        <Container className="py-24 md:py-32">
+        <Container className="py-20 md:py-24">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
